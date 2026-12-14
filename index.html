@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1318">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KiCad 뷰어">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>KiCad 뷰어</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><img src="icons/icon.svg" alt="" width="22" height="22"><span>KiCad 뷰어</span></div>
+  <div id="fileWrap" hidden>
+    <select id="fileSel" aria-label="열린 파일"></select>
+    <button id="btnRemove" class="ic" title="이 파일 닫기" aria-label="파일 닫기">✕</button>
+  </div>
+  <div class="sp"></div>
+  <span id="offline" class="pill" hidden>오프라인</span>
+  <button id="btnInstall" class="btn" hidden>설치</button>
+  <button id="btnFlip" class="btn" hidden title="앞면/뒷면 전환">↔ <span id="flipHint">앞면 보기</span></button>
+  <button id="btnOpen" class="btn pri">열기</button>
+  <button id="btnPanel" class="btn" aria-label="패널">☰</button>
+</header>
+
+<div id="main">
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div id="empty">
+      <div class="card">
+        <img src="icons/icon.svg" width="64" height="64" alt="">
+        <h1>KiCad 뷰어</h1>
+        <p>.kicad_pcb · .kicad_sch · .kicad_mod 파일을<br>끌어다 놓거나 아래 버튼으로 열어보세요.<br><small>파일은 기기 안에서만 처리돼요 (서버 업로드 없음)</small></p>
+        <button id="btnOpen2" class="btn pri big">파일 열기</button>
+        <div class="row2"><button id="samplePcb" class="btn">PCB 샘플</button><button id="sampleSch" class="btn">회로도 샘플</button></div>
+      </div>
+    </div>
+    <div id="dropmsg">여기에 놓아서 열기</div>
+    <div class="tools">
+      <button id="btnZoomIn" class="ic" aria-label="확대">＋</button>
+      <button id="btnZoomOut" class="ic" aria-label="축소">－</button>
+      <button id="btnFit" class="ic" aria-label="화면에 맞춤" title="맞춤 (F)">⛶</button>
+    </div>
+    <div id="status"><span id="stats"></span><span id="hud"></span><span id="zoom"></span></div>
+    <button id="chip" hidden></button>
+    <div id="toast"></div>
+  </main>
+
+  <aside id="panel">
+    <div class="phead">
+      <div class="tabs">
+        <button data-t="layers" class="on">레이어</button>
+        <button data-t="parts">부품</button>
+        <button data-t="info">정보<i id="tabInfoDot" hidden></i></button>
+      </div>
+      <button id="btnClose" class="ic" aria-label="닫기">✕</button>
+    </div>
+    <section id="pane-layers" class="pane">
+      <div id="layerBtns" class="chips"><button id="btnDef">기본</button><button id="btnAll">전체</button><button id="btnFront">앞면</button><button id="btnBack">뒷면</button></div>
+      <div id="layers"></div>
+    </section>
+    <section id="pane-parts" class="pane" hidden>
+      <div class="search"><input id="q" type="search" placeholder="부품 검색 (R1, 10k, STM32…)" autocomplete="off"><span id="partCount"></span></div>
+      <div id="parts"></div>
+    </section>
+    <section id="pane-info" class="pane" hidden><div id="info"></div></section>
+  </aside>
+</div>
+<input id="fileIn" type="file" multiple hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
