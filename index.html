@@ -24,19 +24,25 @@
   <span id="offline" class="pill" hidden>오프라인</span>
   <button id="btnInstall" class="btn" hidden>설치</button>
   <button id="btnFlip" class="btn" hidden title="앞면/뒷면 전환">↔ <span id="flipHint">앞면 보기</span></button>
+  <button id="btnSplit" class="btn" hidden title="회로도+PCB 분할 보기">◫ 분할</button>
+  <button id="btnDir" class="btn" title="프로젝트 폴더 열기">📁</button>
   <button id="btnOpen" class="btn pri">열기</button>
   <button id="btnPanel" class="btn" aria-label="패널">☰</button>
 </header>
 
 <div id="main">
   <main id="stage">
-    <canvas id="cv"></canvas>
+    <div id="views">
+      <div class="vp" id="vpA"><canvas id="cvA"></canvas><span class="tag" id="tagA"></span></div>
+      <div class="vp" id="vpB"><canvas id="cvB"></canvas><span class="tag" id="tagB"></span></div>
+    </div>
     <div id="empty">
       <div class="card">
         <img src="icons/icon.svg" width="64" height="64" alt="">
         <h1>KiCad 뷰어</h1>
-        <p>.kicad_pcb · .kicad_sch · .kicad_mod 파일을<br>끌어다 놓거나 아래 버튼으로 열어보세요.<br><small>파일은 기기 안에서만 처리돼요 (서버 업로드 없음)</small></p>
-        <button id="btnOpen2" class="btn pri big">파일 열기</button>
+        <p>프로젝트 폴더(.kicad_pro)를 열면 회로도와 PCB를<br>나란히 보고, 부품을 탭해 서로 연동할 수 있어요.<br>.kicad_pcb · .kicad_sch 파일을 끌어다 놓아도 돼요.<br><small>파일은 기기 안에서만 처리돼요 (서버 업로드 없음)</small></p>
+        <button id="btnDir2" class="btn pri big">📁 프로젝트 폴더 열기</button>
+        <div class="row2"><button id="btnOpen2" class="btn">파일 열기</button><button id="sampleProj" class="btn">프로젝트 샘플</button></div>
         <div class="row2"><button id="samplePcb" class="btn">PCB 샘플</button><button id="sampleSch" class="btn">회로도 샘플</button></div>
       </div>
     </div>
@@ -72,6 +78,7 @@
   </aside>
 </div>
 <input id="fileIn" type="file" multiple hidden>
+<input id="fileDir" type="file" webkitdirectory multiple hidden>
 <script type="module" src="app.js"></script>
 </body>
 </html>

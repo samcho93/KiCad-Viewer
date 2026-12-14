@@ -59,6 +59,7 @@ export class Viewer {
     this.draw(); this.cb.onView && this.cb.onView(this);
   }
   onDown(e) {
+    if (this.cb.onActivate) this.cb.onActivate();
     this.cv.setPointerCapture(e.pointerId);
     this.ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
     this.down = { x: e.offsetX, y: e.offsetY, t: performance.now(), moved: 0, n: this.ptrs.size };
@@ -96,11 +97,18 @@ export class Viewer {
     const h = this.model.kind === 'pcb' ? hitPCB(this, wx, wy) : hitSCH(this, wx, wy);
     this.select(h);
   }
-  select(h) {
+  select(h, opts = {}) {
     if (!h) this.sel = null;
     else if (this.model.kind === 'pcb') this.sel = { hit: h, net: h.net ?? null, fp: h.fp || null };
     else this.sel = { hit: h, group: h.group ?? null, inst: h.inst || null };
-    this.draw(); this.cb.onSelect && this.cb.onSelect(h);
+    this.draw(); if (!opts.silent && this.cb.onSelect) this.cb.onSelect(h);
+  }
+  // 선택 항목이 화면 밖이거나 너무 작으면 이동/확대
+  reveal(box) {
+    const size = Math.max(box[2] - box[0], box[3] - box[1]) * this.scale;
+    const r = this.worldRect(), cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+    const inside = cx > r[0] && cx < r[2] && cy > r[1] && cy < r[3];
+    if (size < 60 || !inside) { if (size < 60) this.zoomTo(box, 14); else { this.cx = cx; this.cy = cy; this.draw(); } }
   }
   draw() {
     if (this._raf) return;

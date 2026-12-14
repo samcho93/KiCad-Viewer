@@ -1,7 +1,7 @@
-const VER = 'kicad-viewer-v1';
+const VER = 'kicad-viewer-v2';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'viewer.js', 'sexpr.js', 'pcb.js', 'pcbview.js', 'sch.js', 'schview.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'samples/demo.kicad_pcb', 'samples/demo.kicad_sch'];
+  'samples/demo.kicad_pcb', 'samples/demo.kicad_sch', 'samples/demo.kicad_pro'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));

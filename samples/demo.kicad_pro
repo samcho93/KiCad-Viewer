@@ -1,0 +1,5 @@
+{
+  "meta": { "filename": "demo.kicad_pro", "version": 1 },
+  "board": { "design_settings": {} },
+  "sheets": [ [ "11111111-1111-1111-1111-111111111111", "Root" ] ]
+}

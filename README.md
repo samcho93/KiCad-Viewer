@@ -1,9 +1,10 @@
 # KiCad 뷰어 (PWA)
 
-.kicad_pcb / .kicad_sch / .kicad_mod (KiCad 6~10) 파일을 브라우저에서 보는 오프라인 PWA.
+.kicad_pcb / .kicad_sch / .kicad_mod (KiCad 6~10) 및 프로젝트(.kicad_pro) 폴더를 브라우저에서 보는 오프라인 PWA.
 빌드 과정 없음 — 정적 파일만 있으므로 GitHub Pages / Cloudflare 등에 그대로 올리면 됩니다 (HTTPS 필요).
 
 - PCB: 레이어 on/off, 앞/뒷면 보기, 네트 하이라이트(탭), 부품 검색·이동, 패드/비아/트랙 정보
 - 회로도: 심볼/와이어/라벨/전역라벨/하위시트, 네트 하이라이트(와이어 탭), 부품 검색
 - 여러 파일 동시 열기(회로도 하위 시트 이동), 마지막으로 연 파일 자동 복원(IndexedDB)
 - 설치 후 파일 연결(.kicad_pcb 등) 지원 브라우저에서는 더블클릭으로 열기
+- 프로젝트 폴더 열기: 회로도+PCB 분할 보기, 부품 탭 시 양쪽 연동(크로스 프로빙)

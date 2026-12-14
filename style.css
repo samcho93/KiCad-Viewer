@@ -17,8 +17,8 @@ button,select,input{font:inherit;color:inherit}
 .pill{font-size:12px;padding:2px 8px;border-radius:99px;background:#5b3a12;color:#ffd08a}
 #main{flex:1;display:flex;min-height:0;position:relative}
 #stage{flex:1;position:relative;min-width:0;overflow:hidden;touch-action:none}
-#cv{display:block;touch-action:none;cursor:grab}
-#cv:active{cursor:grabbing}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
 #empty{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--bg)}
 #empty[hidden]{display:none}
 .card{text-align:center;max-width:420px}
@@ -63,3 +63,14 @@ body.drag #dropmsg{display:grid}
 body.panel-open #chip{display:none}
 #status span{white-space:nowrap}
 @media (max-width:800px){#status #hud{display:none}#status{justify-content:space-between}}
+
+#views{position:absolute;inset:0;display:flex}
+.vp{flex:1;position:relative;min-width:0;min-height:0;overflow:hidden}
+#vpB{display:none}
+#views.split #vpB{display:block}
+#views.split .vp+.vp{border-left:1px solid var(--line)}
+.tag{display:none;position:absolute;left:8px;top:8px;max-width:60%;padding:3px 9px;border-radius:99px;background:rgba(22,27,34,.9);border:1px solid var(--line);font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+#views.split .tag{display:block}
+#views.split .vp.act{box-shadow:inset 0 0 0 2px var(--acc)}
+#views.split .vp.act .tag{color:var(--tx);border-color:var(--acc)}
+@media (orientation:portrait){#views.split{flex-direction:column}#views.split .vp+.vp{border-left:0;border-top:1px solid var(--line)}}
